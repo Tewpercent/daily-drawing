@@ -1,0 +1,313 @@
+:root {
+  --bg-page: #fcfcfb;
+  --ink-primary: #1a1a1a;
+  --ink-muted: #6e6d68;
+  --grid-line: rgba(210, 145, 145, 0.42);
+  --grid-line-hover: rgba(190, 95, 95, 0.85);
+  --empty-fill: rgba(210, 145, 145, 0.03);
+  --cell-padding: 6px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* Header */
+.site-header {
+  max-width: 1440px;
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand h1 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand .divider {
+  color: var(--ink-muted);
+  font-weight: 300;
+  margin: 0 0.25rem;
+}
+
+.brand .subtitle {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.progress-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid var(--grid-line);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  border-bottom-color: var(--ink-primary);
+}
+
+/* Argus 10x10 Grid */
+.argus-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.argus-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  border-top: 1px solid var(--grid-line);
+  border-left: 1px solid var(--grid-line);
+  transition: border-color 0.25s ease;
+}
+
+.argus-module {
+  aspect-ratio: 16 / 10;
+  border-right: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+  padding: var(--cell-padding);
+  position: relative;
+  transition: border-color 0.25s ease;
+}
+
+.argus-frame {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--grid-line);
+  background: var(--empty-fill);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease;
+}
+
+/* Empty Slot Styling */
+.argus-module.is-empty .slot-number {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(180, 130, 130, 0.45);
+  user-select: none;
+}
+
+/* Populated Slot Styling */
+.argus-module.has-art {
+  cursor: pointer;
+}
+
+.argus-module.has-art:hover .argus-frame {
+  border-color: var(--grid-line-hover);
+}
+
+.argus-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.argus-module.has-art:hover .argus-frame img {
+  transform: scale(1.05);
+}
+
+/* Toggle Gridlines Off State */
+.argus-grid.hide-lines,
+.argus-grid.hide-lines .argus-module,
+.argus-grid.hide-lines .argus-frame {
+  border-color: transparent;
+}
+
+.argus-grid.hide-lines .argus-frame {
+  background: transparent;
+}
+
+.argus-grid.hide-lines .slot-number {
+  opacity: 0;
+}
+
+/* Lightbox Modal */
+dialog.lightbox {
+  border: none;
+  background: rgba(252, 252, 251, 0.96);
+  backdrop-filter: blur(6px);
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 2rem;
+  color: var(--ink-primary);
+}
+
+dialog.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-inner {
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  position: relative;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.5rem;
+  right: 2rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  color: var(--ink-primary);
+}
+
+.lightbox-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid var(--grid-line);
+  padding: 12px;
+}
+
+.lightbox-media img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--grid-line);
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--ink-primary);
+}
+
+.lightbox-nav.prev { left: -18px; }
+.lightbox-nav.next { right: -18px; }
+
+.lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meta-header {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  display: flex;
+  gap: 1rem;
+}
+
+.meta-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.meta-notes {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.meta-substack {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink-primary);
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+
+.meta-substack[hidden] {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .argus-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .lightbox-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+  .argus-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
