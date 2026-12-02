@@ -18,7 +18,16 @@ let activeIdx = 0;
 async function initArgus() {
   try {
     const response = await fetch("drawings.json");
-    drawings = await response.json();
+    const rawDrawings = await response.json();
+
+    // Attach each drawing's true chronological number (#001, #002...)
+    // then reverse so the newest entry sits in the top-left slot
+    drawings = rawDrawings
+      .map((item, idx) => ({
+        ...item,
+        seriesNumber: String(idx + 1).padStart(3, "0")
+      }))
+      .reverse();
   } catch (err) {
     console.warn("Could not load drawings.json, rendering empty grid.", err);
     drawings = [];
@@ -32,8 +41,8 @@ function renderGrid() {
   counterEl.textContent = `${String(drawings.length).padStart(2, "0")} / ${TOTAL_MODULES} Modules`;
 
   for (let i = 0; i < TOTAL_MODULES; i++) {
-    const moduleNumber = String(i + 1).padStart(3, "0");
     const entry = drawings[i];
+    const emptySlotNumber = String(i + 1).padStart(3, "0");
 
     const cell = document.createElement("div");
     cell.className = entry ? "argus-module has-art" : "argus-module is-empty";
@@ -44,7 +53,7 @@ function renderGrid() {
     if (entry) {
       const img = document.createElement("img");
       img.src = entry.image;
-      img.alt = entry.title || `Drawing ${moduleNumber}`;
+      img.alt = entry.title || `Drawing ${entry.seriesNumber}`;
       img.loading = "lazy";
       frame.appendChild(img);
 
@@ -52,7 +61,7 @@ function renderGrid() {
     } else {
       const label = document.createElement("span");
       label.className = "slot-number";
-      label.textContent = moduleNumber;
+      label.textContent = emptySlotNumber;
       frame.appendChild(label);
     }
 
@@ -71,13 +80,12 @@ function updateLightboxContent() {
   const item = drawings[activeIdx];
   if (!item) return;
 
-  const num = String(activeIdx + 1).padStart(3, "0");
-  lightboxIndex.textContent = `#${num}`;
+  lightboxIndex.textContent = `#${item.seriesNumber}`;
   lightboxDate.textContent = item.date || "";
-  lightboxTitle.textContent = item.title || `Study ${num}`;
+  lightboxTitle.textContent = item.title || `Study ${item.seriesNumber}`;
   lightboxNotes.textContent = item.notes || "";
   lightboxImg.src = item.image;
-  lightboxImg.alt = item.title || `Study ${num}`;
+  lightboxImg.alt = item.title || `Study ${item.seriesNumber}`;
 
   if (item.substackUrl) {
     lightboxSubstack.href = item.substackUrl;
